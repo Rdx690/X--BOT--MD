@@ -43,6 +43,8 @@ Create your own copy of X-BOT-MD on GitHub so you can connect and deploy it to a
 ### 2. Link WhatsApp and set the owner
 Generate a private `SESSION_ID` using a session-linking flow you trust. Keep it secret (it grants access to the linked WhatsApp account); never paste it into a public chat, GitHub commit, browser-side page, or support request. Add it to the host environment alongside `SUDO`, your own WhatsApp number in country-code format without `+`.
 
+To use the VFX PAIRING repository's compatible session export, its persistent backend must explicitly set `SESSION_PASTE_URL=https://paste.c-net.org/`. This sends the linked account's `creds.json` to that third-party host; enable it only if you trust the provider and accept its credential handling. Then set this bot's `SESSION_ID` to the **complete** `VFX-MD:<pasteId>` value received in WhatsApp. The bot fetches the `creds.json` payload from `https://paste.c-net.org/<pasteId>` over HTTPS and restores it locally. Existing GitHub Gist session IDs continue to work. `PAIR_API_TOKEN` is only for protecting the pairing API; it is **not** a WhatsApp `SESSION_ID`. Never commit or share either secret.
+
 <a href="https://xbotsession.aswinsparky.qzz.io" target="_blank">
   <img src="https://img.shields.io/badge/Get%20Session%20ID-25D366?style=for-the-badge&logo=whatsapp&logoColor=white" alt="Get Session ID" />
 </a>

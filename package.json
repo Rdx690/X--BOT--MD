@@ -6,7 +6,8 @@
   "scripts": {
     "start": "pm2 start . --attach --name VFX-BOT",
     "stop": "pm2 stop VFX-BOT",
-    "server": "node index.js"
+    "server": "node index.js",
+    "test": "node --test test/*.test.js"
   },
   "author": "SOURAJITVFX (fork of X-BOT-MD; see upstream attribution)",
   "license": "GPL-3.0",
