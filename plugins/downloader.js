@@ -881,15 +881,10 @@ Sparky(
     }
 
     const parts = fullText.split(/\s+/);
-    const videoUrl = parts[0];
+    const videoUrl = youtubeUrlFrom(parts[0]);
     const manualQuality = parts[1];
 
-    const isYt =
-      /(?:https?:\/\/)?(?:www\.|m\.)?(?:youtube\.com\/(?:watch\?v=|embed\/|v\/|shorts\/)|youtu\.be\/)([a-zA-Z0-9_-]{11})/i.test(
-        videoUrl,
-      );
-
-    if (!isYt) {
+    if (!videoUrl) {
       return await m.reply(
         "Invalid YouTube URL!\n\n*Example:*\n`.ytmp4 https://youtu.be/LW5oQl0CxdQ`",
       );
@@ -897,6 +892,9 @@ Sparky(
 
     if (manualQuality && /^\d+p?$/i.test(manualQuality)) {
       const h = parseInt(manualQuality.replace(/p$/i, ""), 10);
+      if (![144, 240, 360, 480, 720, 1080, 1440, 2160].includes(h)) {
+        return await m.reply("Unsupported quality. Choose one of: 144p, 240p, 360p, 480p, 720p, 1080p, 1440p, 2160p.");
+      }
 
       return await downloadAndSendVideo({
         m,
@@ -955,7 +953,7 @@ Sparky(
         try {
           videoInfo = await getYouTubeQualities(videoUrl);
         } catch (err) {
-          lastErr = ytInfoErr;
+          lastErr = err;
           console.error("yt-dlp quality detection failed:", err.message);
         }
       }

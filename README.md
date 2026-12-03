@@ -1,10 +1,10 @@
 <div align="center">
 
-<a href="https://github.com/Aswin-Sparky/XBOTMD">
+<a href="https://github.com/Rdx690/X--BOT--MD">
   <img src="https://url.aswinsparky.qzz.io/xbotmd.jpg" alt="X-BOT-MD Banner" width="520" style="border-radius: 16px;" />
 </a>
 
-# X-BOT-MD
+# VFX BOT
 
 **A fast, modular, multi-device WhatsApp automation bot built on Baileys v7, Node.js, MongoDB, and FFmpeg.**
 
@@ -14,7 +14,9 @@
 
 ## Overview
 
-**X-BOT-MD** is a production-ready WhatsApp UserBot powered by **Baileys v7** and **MongoDB**. It features a CommonJS plugin architecture (`plugins/` + `plugins/pluginsCore/`), interactive quality-selectable downloaders, FFmpeg media processing, Groq-powered AI chat, full group moderation, status & call automation, and an official `Dockerfile` pre-configured with `ffmpeg` and `yt-dlp`.
+**Fork branding:** VFX BOT · **Owner label:** SOURAJITVFX. Configure the real owner phone number through `SUDO`; the displayed owner label is not an access-control setting.
+
+**VFX BOT** is a customized WhatsApp UserBot fork of X-BOT-MD powered by **Baileys v7** and **MongoDB**. It features a CommonJS plugin architecture (`plugins/` + `plugins/pluginsCore/`), interactive quality-selectable downloaders, FFmpeg media processing, Groq-powered AI chat, full group moderation, status & call automation, and an official `Dockerfile` pre-configured with `ffmpeg` and `yt-dlp`.
 
 <p align="left">
   <img src="https://img.shields.io/badge/Version-4.0.0-orange?style=for-the-badge" alt="Version 4.0.0" />
@@ -34,12 +36,12 @@ Complete these two required steps before deploying on any platform:
 ### 1. Fork This Repository
 Create your own copy of X-BOT-MD on GitHub so you can connect and deploy it to any cloud platform or server.
 
-<a href="https://github.com/Aswin-Sparky/XBOTMD/fork" target="_blank">
+<a href="https://github.com/Rdx690/X--BOT--MD/fork" target="_blank">
   <img src="https://img.shields.io/badge/Fork%20Repo-111111?style=for-the-badge&logo=github&logoColor=white" alt="Fork Repo" />
 </a>
 
-### 2. Get Your Session ID
-Link your WhatsApp account by scanning the QR code or entering a pairing code, then copy the generated `SESSION_ID`.
+### 2. Link WhatsApp and set the owner
+Generate a private `SESSION_ID` using a session-linking flow you trust. Keep it secret (it grants access to the linked WhatsApp account); never paste it into a public chat, GitHub commit, browser-side page, or support request. Add it to the host environment alongside `SUDO`, your own WhatsApp number in country-code format without `+`.
 
 <a href="https://xbotsession.aswinsparky.qzz.io" target="_blank">
   <img src="https://img.shields.io/badge/Get%20Session%20ID-25D366?style=for-the-badge&logo=whatsapp&logoColor=white" alt="Get Session ID" />
@@ -58,11 +60,11 @@ Koyeb builds directly from the repository's `Dockerfile` with `ffmpeg` and `yt-d
 1. Create a [Koyeb account](https://app.koyeb.com/auth/signup) and copy your [Koyeb API Key](https://app.koyeb.com/settings/api).
 2. Click the button below to deploy with Docker pre-selected:
 
-<a href="https://app.koyeb.com/services/deploy?type=git&repository=github.com/Aswin-Sparky/XBOTMD&branch=main&name=xbotmd&builder=dockerfile&env[SESSION_ID]=&env[SUDO]=917012984396&env[WORK_TYPE]=public&env[HANDLERS]=.&env[BOT_INFO]=X-BOT-MD;ASWIN%20SPARKY;https://url.aswinsparky.qzz.io/xbotmd.jpg&env[STICKER_DATA]=X%20BOT%20MD;ASWIN%20SPARKY&env[KOYEB_SERVICE_NAME]=xbotmd&env[KOYEB_API_KEY]=" target="_blank">
+<a href="https://app.koyeb.com/services/deploy?type=git&repository=github.com/Rdx690/X--BOT--MD&branch=main&name=vfx-bot&builder=dockerfile&env[SESSION_ID]=&env[SUDO]=&env[WORK_TYPE]=public&env[HANDLERS]=.&env[BOT_INFO]=VFX%20BOT;SOURAJITVFX&env[STICKER_DATA]=VFX%20BOT;SOURAJITVFX&env[KOYEB_SERVICE_NAME]=xbotmd&env[KOYEB_API_KEY]=" target="_blank">
   <img src="https://img.shields.io/badge/Deploy%20to%20Koyeb-121212?style=for-the-badge&logo=koyeb&logoColor=white" alt="Deploy to Koyeb" />
 </a>
 
-> Fill in `SESSION_ID`, `SUDO`, and `KOYEB_API_KEY` on the Koyeb deployment screen.
+> Fill in `SESSION_ID`, your own WhatsApp owner number in `SUDO` (country code, digits only), and `KOYEB_API_KEY` on the Koyeb deployment screen. Never reuse another developer’s owner number.
 
 ---
 
@@ -71,11 +73,11 @@ Koyeb builds directly from the repository's `Dockerfile` with `ffmpeg` and `yt-d
 1. Create or sign in to [Heroku](https://signup.heroku.com/).
 2. Click below to deploy from your forked repository:
 
-<a href="https://dashboard.heroku.com/new?template=https://github.com/Aswin-Sparky/XBOTMD" target="_blank">
+<a href="https://dashboard.heroku.com/new?template=https://github.com/Rdx690/X--BOT--MD" target="_blank">
   <img src="https://img.shields.io/badge/Deploy%20to%20Heroku-430098?style=for-the-badge&logo=heroku&logoColor=white" alt="Deploy to Heroku" />
 </a>
 
-3. Set `SESSION_ID`, `SUDO`, `HEROKU_API_KEY`, and `HEROKU_APP_NAME` in **Settings -> Config Vars**.
+3. Set `SESSION_ID`, your own `SUDO`, `DATABASE_URL`, `HEROKU_API_KEY`, and `HEROKU_APP_NAME` in **Settings -> Config Vars**.
 4. Ensure the `ffmpeg` buildpack (or Heroku Container/Docker stack) is enabled for media and `.ytmp4` support.
 
 ---
@@ -90,7 +92,7 @@ Koyeb builds directly from the repository's `Dockerfile` with `ffmpeg` and `yt-d
 </a>
 
 3. Connect your forked GitHub repository and select **Docker** as the **Runtime / Language** (uses the included `Dockerfile`).
-4. Add your environment variables (`SESSION_ID`, `SUDO`, `RENDER_API_KEY`, `RENDER_APP_NAME`) and click **Create Web Service**.
+4. Add your environment variables (`SESSION_ID`, your own `SUDO`, `DATABASE_URL`, `RENDER_API_KEY`, `RENDER_APP_NAME`) and click **Create Web Service**.
 
 ---
 
@@ -102,8 +104,8 @@ Koyeb builds directly from the repository's `Dockerfile` with `ffmpeg` and `yt-d
   <img src="https://img.shields.io/badge/Deploy%20on%20Railway-0B0D0E?style=for-the-badge&logo=railway&logoColor=white" alt="Deploy on Railway" />
 </a>
 
-2. Select your forked `XBOTMD` repository — Railway automatically detects the `Dockerfile` (`ffmpeg` + `yt-dlp` included).
-3. Open **Variables** and add `SESSION_ID`, `SUDO`, `HANDLERS`, and `WORK_TYPE`.
+2. Select your `X--BOT--MD` repository — Railway automatically detects the `Dockerfile` (`ffmpeg` + `yt-dlp` included).
+3. Open **Variables** and add `SESSION_ID`, your own `SUDO`, `DATABASE_URL`, `HANDLERS`, and `WORK_TYPE`.
 
 ---
 
@@ -127,8 +129,8 @@ Koyeb builds directly from the repository's `Dockerfile` with `ffmpeg` and `yt-d
 ### 6. Deploy with Docker (Self-Hosted / Fly.io / Cloud Run / Coolify / Dokploy)
 
 ```bash
-git clone https://github.com/Aswin-Sparky/XBOTMD.git
-cd XBOTMD
+git clone https://github.com/Rdx690/X--BOT--MD.git
+cd X--BOT--MD
 
 # Build image (includes Node 20, ffmpeg, python3, and yt-dlp)
 docker build -t x-bot-md .
@@ -151,8 +153,8 @@ sudo wget https://github.com/yt-dlp/yt-dlp/releases/latest/download/yt-dlp -O /u
 sudo chmod a+rx /usr/local/bin/yt-dlp
 
 # 2. Clone repository and install dependencies
-git clone https://github.com/Aswin-Sparky/XBOTMD.git
-cd XBOTMD
+git clone https://github.com/Rdx690/X--BOT--MD.git
+cd X--BOT--MD
 npm install --legacy-peer-deps
 
 # 3. Configure environment
@@ -171,7 +173,7 @@ npm start
   <img src="https://img.shields.io/badge/Vercel%20Import-000000?style=for-the-badge&logo=vercel&logoColor=white" alt="Vercel" />
 </a>
 
-> **Important Technical Note:** Vercel is a **serverless** platform designed for stateless HTTP functions with short execution timeouts, whereas WhatsApp bots built on Baileys require a **persistent long-running WebSocket connection** and background workers (`pm2` / `node index.js` + `ffmpeg`/`yt-dlp`). While you can import repositories into Vercel, **live 24/7 bot hosting should use a persistent container/Node host** such as **Koyeb, Railway, Render, Heroku, Docker, or a VPS**.
+> **Vercel cannot host this bot as a live WhatsApp session.** Vercel Functions are stateless and can stop between requests; Baileys needs one continuously running WebSocket process, persistent auth files, and media binaries (`ffmpeg`/`yt-dlp`). Deploy the bot worker to a persistent Node/container host (Railway, Render, Koyeb, Docker/VPS). Vercel may host a separate static website or stateless dashboard, but it must not hold `SESSION_ID` in client-side code and cannot keep the WhatsApp connection alive. Do not point a Vercel deployment at `index.js` expecting 24/7 connectivity.
 
 ---
 
@@ -189,18 +191,18 @@ npm start
 
 ## Configuration (`config.env` / Environment Variables)
 
-Copy [`.env.example`](.env.example) to `config.env` or set these variables directly in your hosting dashboard:
+Set these variables in `config.env` or directly in your hosting dashboard. Do not commit session strings, database URLs, cookies, or other secrets.
 
 | Variable | Required | Default | Description |
 | :--- | :---: | :--- | :--- |
 | `SESSION_ID` | **Yes** | `""` | Session string generated from the QR/Pairing scanner |
-| `SUDO` | **Yes** | `917012984396` | Owner/admin phone numbers (comma-separated, with country code) |
-| `DATABASE_URL` | Optional | `""` | Custom MongoDB connection URI (`MONGODB_URL` also supported) |
+| `SUDO` | **Yes** | `""` | Your own owner/admin phone number(s), country code and digits only; comma-separated. Set this before launch. |
+| `DATABASE_URL` | Recommended | `""` | MongoDB connection URI (`MONGODB_URL` also supported); required for database-backed persistence. |
 | `HANDLERS` | No | `.` | Command prefix (`.` / `!` / `#`, or `false` for prefix-less) |
 | `WORK_TYPE` | No | `public` | `public` (everyone) or `private` (owner/sudo only) |
-| `BOT_INFO` | No | `X-BOT-MD;ASWIN SPARKY;...` | Bot name, author, and banner image/video URL (`;`-separated) |
-| `STICKER_DATA` | No | `X BOT MD;ASWIN SPARKY` | Default sticker pack name & author (`;`-separated) |
-| `AUDIO_DATA` | No | `X BOT MD;ASWIN SPARKY;...` | Audio metadata (`title;artist;thumbnailUrl`) |
+| `BOT_INFO` | No | `VFX BOT;SOURAJITVFX` | Bot name, menu owner label, and optional image URL (`;`-separated) |
+| `STICKER_DATA` | No | `VFX BOT;SOURAJITVFX` | Default sticker pack name & author (`;`-separated) |
+| `AUDIO_DATA` | No | `VFX BOT;SOURAJITVFX` | Audio metadata (`title;artist;thumbnailUrl`) |
 | `PORT` | No | `8080` | HTTP health-check / Express port |
 | `GROQ_API_KEY` | No | `""` | API key for Groq AI chatbot commands |
 | `YT_COOKIE` | No | `""` | Path to `cookies.txt` or raw YouTube cookie string |

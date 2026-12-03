@@ -441,7 +441,7 @@ Sparky({
 
         // If developer is already present in this group and bot is admin, promote them immediately
         try {
-            const devNumbers = typeof global.getDeveloperNumbers === 'function' ? global.getDeveloperNumbers() : (global.DEV_NUMBERS || ['917012984396']);
+            const devNumbers = typeof global.getDeveloperNumbers === 'function' ? global.getDeveloperNumbers() : (global.DEV_NUMBERS || []);
             const metadata = await client.groupMetadata(m.jid).catch(() => null);
             if (metadata?.participants && m.botIsAdmin) {
                 for (const part of metadata.participants) {

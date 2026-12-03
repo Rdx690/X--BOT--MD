@@ -34,7 +34,7 @@ Sparky({
   desc: "Set a scheduled message to be sent at a specific time"
 }, async ({ m, args }) => {
   if (!m.quoted) {
-    return await m.reply("Reply to the message you want to schedule!\n\n*Format:*\n.setschedule <jid>, <HH:MM AM/PM DD-MM-YYYY>\n*Example:*\n.setschedule 917012984396@s.whatsapp.net, 10:30 PM 19-11-2026");
+    return await m.reply("Reply to the message you want to schedule!\n\n*Format:*\n.setschedule <jid>, <HH:MM AM/PM DD-MM-YYYY>\n*Example:*\n.setschedule your-number@s.whatsapp.net, 10:30 PM 19-11-2026");
   }
 
   if (!args || !args.includes(',')) {
@@ -73,7 +73,7 @@ Sparky({
   desc: "Set a scheduled message (alias for setschedule)"
 }, async ({ m, args }) => {
   if (!m.quoted) {
-    return await m.reply("Reply to the message you want to schedule!\n\n*Format:*\n.schedule <jid>, <HH:MM AM/PM DD-MM-YYYY>\n*Example:*\n.schedule 917012984396@s.whatsapp.net, 10:30 PM 19-11-2026");
+    return await m.reply("Reply to the message you want to schedule!\n\n*Format:*\n.schedule <jid>, <HH:MM AM/PM DD-MM-YYYY>\n*Example:*\n.schedule your-number@s.whatsapp.net, 10:30 PM 19-11-2026");
   }
 
   if (!args || !args.includes(',')) {

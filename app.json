@@ -1,7 +1,7 @@
 {
-    "name": "X-BOT-MD",
+    "name": "VFX BOT",
     "version": "4.0.0",
-    "description": "X-BOT-MD v4.0.0 — Modular Multi-Device WhatsApp Automation Bot powered by Baileys v7 & MongoDB",
+    "description": "VFX BOT — SOURAJITVFX branded fork of X-BOT-MD, powered by Baileys v7",
     "logo": "https://url.aswinsparky.qzz.io/xbotmd.jpg",
     "repository": "https://github.com/Aswin-Sparky/XBOTMD",
     "keywords": [
@@ -14,16 +14,16 @@
     "stack": "container",
     "env": {
         "SESSION_ID": {
-            "description": "Paste your WhatsApp Session ID generated from https://xbotsession.aswinsparky.qzz.io (Required).",
+            "description": "Paste your private WhatsApp Session ID from a trusted generator. Keep it secret.",
             "required": true
         },
         "SUDO": {
             "description": "Owner/Admin WhatsApp numbers with country code (no +), comma-separated for multiple owners.",
             "required": true,
-            "value": "917012984396"
+            "value": ""
         },
         "DATABASE_URL": {
-            "description": "Optional custom MongoDB URI. Leave blank to use the built-in default database.",
+            "description": "MongoDB URI for persistent data. No built-in database credentials are supplied.",
             "required": false
         },
         "HANDLERS": {
@@ -44,17 +44,17 @@
         "BOT_INFO": {
             "description": "Bot metadata formatted as BotName;OwnerName;ImageOrVideoURL.",
             "required": false,
-            "value": "X-BOT-MD;ASWIN SPARKY;https://url.aswinsparky.qzz.io/xbotmd.jpg"
+            "value": "VFX BOT;SOURAJITVFX"
         },
         "STICKER_DATA": {
             "description": "Sticker pack metadata formatted as PackName;AuthorName.",
             "required": false,
-            "value": "X BOT MD;ASWIN SPARKY"
+            "value": "VFX BOT;SOURAJITVFX"
         },
         "AUDIO_DATA": {
             "description": "Audio metadata formatted as Title;Artist;ThumbnailURL.",
             "required": false,
-            "value": "X BOT MD;ASWIN SPARKY;https://files.catbox.moe/ttdne9.jpg"
+            "value": "VFX BOT;SOURAJITVFX"
         },
         "GROQ_API_KEY": {
             "description": "Optional Groq API key for AI chatbot commands.",

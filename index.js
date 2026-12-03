@@ -3,9 +3,9 @@ try {
     dns.setDefaultResultOrder('ipv4first');
 } catch (e) { }
 
-const DEV_NUMBERS = Object.freeze(["917012984396"]);
+const DEV_NUMBERS = Object.freeze([]);
 function getDeveloperNumbers() {
-    return ["917012984396"];
+    return [];
 }
 global.DEV_NUMBERS = DEV_NUMBERS;
 global.getDeveloperNumbers = getDeveloperNumbers;
@@ -64,13 +64,8 @@ const sleep = ms => new Promise(res => setTimeout(res, ms));
 // ==========================================
 // 1. Production Database Connection
 // ==========================================
-const rawDbUrl = (process.env.DATABASE_URL || process.env.MONGODB_URL || "mongodb+srv://sparky:aswinsparky@cluster0.wjamxsc.mongodb.net/xbot?retryWrites=true&w=majority&appName=Cluster0").trim();
-if (!rawDbUrl) {
-    console.error("FATAL: DATABASE_URL environment variable is missing. Set it in config.env or environment variables.");
-    process.exit(1);
-}
-
-mongoose.connect(rawDbUrl, {
+const rawDbUrl = (process.env.DATABASE_URL || process.env.MONGODB_URL || "").trim();
+if (rawDbUrl) mongoose.connect(rawDbUrl, {
     maxPoolSize: 15,
     minPoolSize: 2,
     serverSelectionTimeoutMS: 15000,
@@ -86,6 +81,7 @@ mongoose.connect(rawDbUrl, {
 }).catch((err) => {
     console.error("MongoDB connection failed:", err.message);
 });
+else console.warn("DATABASE_URL is not set; MongoDB-backed features will be unavailable.");
 
 const DATABASE = mongoose.connection;
 
@@ -470,7 +466,7 @@ async function connectWhatsApp() {
                     } catch (channelErr) { }
 
                     if (config.START_MSG) {
-                        const startupMessage = `*X BOT MD STARTED!*\n\n_Mode: ${config.WORK_TYPE}_\n_Prefix: ${config.HANDLERS}_\n_Version: ${config.VERSION}_\n_Language: ${config.LANGUAGE}_\n\n*Extra Configurations*\n\n\`\`\`Always online: ${config.ALWAYS_ONLINE ? '✅' : '❌'}\nAuto status view: ${config.AUTO_STATUS_VIEW ? '✅' : '❌'}\nAuto reject calls: ${config.REJECT_CALL ? '✅' : '❌'}\nAuto read messages: ${config.READ_MESSAGES ? '✅' : '❌'}\nAuto call blocker: ${config.CALL_BLOCK ? '✅' : '❌'}\nAuto status reply: ${config.STATUS_REPLY ? '✅' : '❌'}\nAuto status reaction: ${config.STATUS_REACTION ? '✅' : '❌'}\`\`\``;
+                        const startupMessage = `*VFX BOT STARTED!*\n\n_Mode: ${config.WORK_TYPE}_\n_Prefix: ${config.HANDLERS}_\n_Version: ${config.VERSION}_\n_Language: ${config.LANGUAGE}_\n\n*Extra Configurations*\n\n\`\`\`Always online: ${config.ALWAYS_ONLINE ? '✅' : '❌'}\nAuto status view: ${config.AUTO_STATUS_VIEW ? '✅' : '❌'}\nAuto reject calls: ${config.REJECT_CALL ? '✅' : '❌'}\nAuto read messages: ${config.READ_MESSAGES ? '✅' : '❌'}\nAuto call blocker: ${config.CALL_BLOCK ? '✅' : '❌'}\nAuto status reply: ${config.STATUS_REPLY ? '✅' : '❌'}\nAuto status reaction: ${config.STATUS_REACTION ? '✅' : '❌'}\`\`\``;
                         const sudoId = (config.SUDO !== '' ? config.SUDO.split(',')[0] : client.user.id.split(':')[0]) + "@s.whatsapp.net";
                         try {
                             await client.sendMessage(sudoId, { text: startupMessage });

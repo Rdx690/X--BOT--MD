@@ -1,14 +1,14 @@
 {
-  "name": "X-BOT-MD",
+  "name": "vfx-bot-md",
   "version": "4.0.0",
   "description": "X-BOT-MD is a powerful WhatsApp Helper Bot packed with features like media handling, automation, and more.",
   "main": "index.js",
   "scripts": {
-    "start": "pm2 start . --attach --name X-BOT-MD",
-    "stop": "pm2 stop X-BOT-MD",
+    "start": "pm2 start . --attach --name VFX-BOT",
+    "stop": "pm2 stop VFX-BOT",
     "server": "node index.js"
   },
-  "author": "ASWIN SPARKY",
+  "author": "SOURAJITVFX (fork of X-BOT-MD; see upstream attribution)",
   "license": "GPL-3.0",
   "repository": {
     "type": "git",
